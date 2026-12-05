@@ -1,0 +1,166 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+}
+
+header {
+    background: #123b63;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+main {
+    width: 90%;
+    max-width: 1000px;
+    margin: 25px auto;
+}
+
+.stats, .lists {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stats div, .card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0002;
+}
+
+.stats div {
+    text-align: center;
+    border-top: 4px solid #2563eb;
+}
+
+.stats h2 {
+    color: #2563eb;
+    margin-top: 10px;
+}
+
+.card {
+    margin-bottom: 20px;
+}
+
+.card h2 {
+    color: #123b63;
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+}
+
+button {
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+.cancel-btn {
+    background: #dc2626;
+}
+
+.lists {
+    grid-template-columns: 1fr 1fr;
+}
+
+.passenger {
+    background: #f1f5f9;
+    padding: 12px;
+    margin: 8px 0;
+    border-radius: 6px;
+}
+
+.ticket {
+    max-width: 500px;
+    margin: 15px auto;
+    border: 2px dashed #2563eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ticket-header {
+    background: #123b63;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.ticket-header b {
+    display: inline-block;
+    background: #16a34a;
+    padding: 6px 15px;
+    border-radius: 20px;
+    margin-top: 10px;
+}
+
+.ticket-body {
+    padding: 20px;
+    line-height: 2.2;
+}
+
+.ticket-footer {
+    background: #dbeafe;
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+}
+
+.status {
+    color: #16a34a;
+}
+
+#message {
+    text-align: center;
+    padding: 15px;
+    font-weight: bold;
+}
+
+@media(max-width: 600px) {
+    .stats, .lists {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    #ticketSection, #ticketSection * {
+        visibility: visible;
+    }
+    #ticketSection {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        box-shadow: none;
+    }
+    #ticketSection button {
+        display: none;
+    }
+}

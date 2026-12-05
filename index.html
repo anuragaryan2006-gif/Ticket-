@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Railway Ticket System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <h1>Railway / Bus Ticket System</h1>
+    <p>Booking and Waiting List Management</p>
+</header>
+
+<main>
+    <section class="stats">
+        <div>Available Seats<h2 id="available">3</h2></div>
+        <div>Confirmed<h2 id="confirmedCount">0</h2></div>
+        <div>Waiting<h2 id="waitingCount">0</h2></div>
+    </section>
+
+    <section class="card">
+        <h2>Book Ticket</h2>
+        <form id="bookingForm">
+            <input type="number" id="passengerId" placeholder="Passenger ID" min="1" required>
+            <input type="text" id="passengerName" placeholder="Passenger Name" maxlength="30" required>
+            <button type="submit">Book Ticket</button>
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>Cancel Ticket</h2>
+        <form id="cancelForm">
+            <input type="number" id="cancelId" placeholder="Passenger ID" min="1" required>
+            <button class="cancel-btn">Cancel Ticket</button>
+        </form>
+    </section>
+
+    <section class="ticket-section card" id="ticketSection" hidden>
+        <h2>Confirmed Ticket</h2>
+        <div class="ticket" id="ticket">
+            <div class="ticket-header">
+                <h2>RAILWAY / BUS TICKET</h2>
+                <b>CONFIRMED</b>
+            </div>
+            <div class="ticket-body">
+                <p>Passenger ID: <b id="ticketId"></b></p>
+                <p>Passenger Name: <b id="ticketName"></b></p>
+                <p>Ticket Number: <b id="ticketNumber"></b></p>
+                <p>Ticket Fare: <b>₹500</b></p>
+                <p>Status: <b class="status">CONFIRMED</b></p>
+            </div>
+            <div class="ticket-footer">Thank You For Booking!</div>
+        </div>
+        <button type="button" onclick="window.print()">Print Ticket</button>
+    </section>
+
+    <section class="lists">
+        <div class="card">
+            <h2>Confirmed Passengers</h2>
+            <div id="confirmedList">No passengers.</div>
+        </div>
+        <div class="card">
+            <h2>Waiting List</h2>
+            <div id="waitingList">No passengers.</div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h2>Money Management</h2>
+        <p>Money Collected: ₹<span id="collected">0</span></p>
+        <p>Total Refunds: ₹<span id="refunds">0</span></p>
+        <h3>Net Amount: ₹<span id="netAmount">0</span></h3>
+    </section>
+
+    <p id="message">Welcome! Book your ticket.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
